@@ -1,6 +1,6 @@
 # PolGS_plus_Physics 在 snail 场景的阶段性研究总结
 
-> **全文统一评测口径说明**：为保证全文可比性，本文第 1~7 节涉及的全部 21 个模型均已**直接调用导师源码包原版 `metrics.py`** 统一重评——在全 36 视角同一 GT 前景（`3,284,820` 像素，来自 `gt_normal/*.png`，逐视角通过 `uid` 校验，覆盖率均 `100.00%`）上计算浮点 RAW 世界法线 MAE；CD 同时给出 `metrics.py` 默认的泊松重建前全点云 `points.npz` 及裁剪泊松网格采样 `mesh_samples.npz`（10 万点、`seed=42`，`mm_per_unit=1000`，记为场景单位×1000，非实测标定毫米）；PSNR 为 GPU 浮点重渲染值。所有官方 `comparison_*.json` 均已归档至云盘 `official_metrics_audit/`。
+> **全文统一评测口径说明**：为保证全文可比性，统一评测在全 36 视角同一 GT 前景（`3,284,820` 像素，来自 `gt_normal/*.png`，逐视角通过 `uid` 校验，覆盖率均 `100.00%`）上计算浮点 RAW 世界法线 MAE；CD 同时给出 `metrics.py` 默认的泊松重建前全点云 `points.npz` 及裁剪泊松网格采样 `mesh_samples.npz`（10 万点、`seed=42`，`mm_per_unit=1000`，记为场景单位×1000，非实测标定毫米）；PSNR 为 GPU 浮点重渲染值。所有官方 `comparison_*.json` 均已归档至云盘 `official_metrics_audit/`。
 
 ### 1. 在同一标准下修改前 `off` 和修改后 `all` 的平均指标比较
 | 模式 | 说明 | PSNR (dB) ↑ | RAW MAE (°) ↓ | 默认点云 CD×1000 ↓ | 网格 CD×1000 ↓ |
